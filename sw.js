@@ -11,3 +11,13 @@ self.addEventListener('fetch',e=>{
  // 그림·글꼴 등은 저장본 우선
  e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok&&(same||url.hostname.includes('fonts.g'))){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));}return res;})));
 });
+// 매달 응원 푸시
+self.addEventListener('push',e=>{
+ let d={};try{d=e.data?e.data.json():{};}catch(x){}
+ const title=d.title||'태초, 그리고 아멘';
+ e.waitUntil(self.registration.showNotification(title,{body:d.body||'이번 달도 함께 말씀을 펼쳐요.',icon:'icon-192.png',badge:'icon-192.png',image:d.image,tag:d.tag||'cheer',data:{url:d.url||'./'}}));
+});
+self.addEventListener('notificationclick',e=>{
+ e.notification.close();const url=(e.notification.data&&e.notification.data.url)||'./';
+ e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if('focus' in c)return c.focus();}return self.clients.openWindow(url);}));
+});

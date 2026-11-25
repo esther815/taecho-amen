@@ -546,6 +546,8 @@ function vSet(){
   '<div class="cell"><b>알람 시각</b><input type="time" id="altime" value="'+esc(al.time)+'" aria-label="알람 시각"></div>'+
   '<button class="cell" type="button" id="alcal"><div><b>휴대폰 캘린더에 매일 알람 넣기</b><span class="d">앱을 열지 않아도 이 시각에 휴대폰이 알려 줍니다</span></div>'+chev+'</button>'+
    '<label class="cell"><div><b>매달 응원 카드</b><span class="d">매달 1일 이후 처음 열 때, 지난달 걸음을 돌아보는 카드를 보여 드려요</span></div><input type="checkbox" class="sw" id="chon"'+(S.cheerOff?'':' checked')+' aria-label="매달 응원 카드"></label>'+
+   '<label class="cell"><div><b>매달 1일 응원 알림</b><span class="d">'+(pushNeedsInstall()?'홈 화면에 추가한 앱에서 켤 수 있어요':'앱을 열지 않아도 매달 1일 아침 휴대폰 알림으로 응원을 보내 드려요')+'</span></div><input type="checkbox" class="sw" id="pson"'+(S.push?' checked':'')+' aria-label="매달 1일 응원 알림"></label>'+
+   (S.push?'<button class="cell" type="button" id="pstest"><b>시험 알림 보내기</b>'+chev+'</button>':'')+
    '<button class="cell" type="button" id="chview"><b>이달의 응원 카드 보기</b>'+chev+'</button></div></section>';
  h+='<section class="grp"><h2>나의 일독</h2><div class="cells">'+
   '<div class="cell"><div><b>시작일</b><span class="d">'+fmtDate(START,true)+'부터 1년</span></div><input type="date" id="sd" value="'+S.start+'" aria-label="시작일"></div>'+
@@ -572,7 +574,7 @@ function render(){
  document.querySelectorAll('.tabs button').forEach(function(b){if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
  prog();bind();if(tab==='today')fillAudio();}
 function go(i){cur=clamp(i);tab='today';render();window.scrollTo(0,0);}
-function setStart(s){if(!s||s===S.start)return;S.start=s;save();build();cur=clamp(todayIdx());render();toast(fmtDate(START,true)+' 시작으로 바꿨습니다');}
+function setStart(s){if(!s||s===S.start)return;S.start=s;save();build();pushSync();cur=clamp(todayIdx());render();toast(fmtDate(START,true)+' 시작으로 바꿨습니다');}
 function bind(){
  var e;
  if(e=document.getElementById('prev'))e.onclick=function(){go(cur-1)};
@@ -598,6 +600,8 @@ function bind(){
  if(e=document.getElementById('ltshow'))e.onclick=function(){showLetter();};
  var ao=document.getElementById('alon');if(ao)ao.onchange=function(){S.alarm=S.alarm||{time:'21:00'};S.alarm.on=ao.checked;save();toast(ao.checked?'알람을 켰어요 · '+S.alarm.time:'알람을 껐어요');};
  var cho=document.getElementById('chon');if(cho)cho.onchange=function(){S.cheerOff=!cho.checked;save();toast(cho.checked?'매달 응원 카드를 켰어요':'매달 응원 카드를 껐어요');};
+  var pso=document.getElementById('pson');if(pso)pso.onchange=function(){if(pso.checked)pushOn().then(function(ok){if(!ok)render();else render();});else pushOff().then(render);};
+  var pst=document.getElementById('pstest');if(pst)pst.onclick=pushTest;
   var chv=document.getElementById('chview');if(chv)chv.onclick=function(){var I=cheerInfo();if(I)showCheer(I);else toast('첫 달을 지나면 1일에 찾아와요');};
   var at=document.getElementById('altime');if(at)at.onchange=function(){if(!at.value)return;S.alarm=S.alarm||{on:true};S.alarm.time=at.value;save();toast('알람 시각 · '+at.value);};
  if(e=document.getElementById('alcal'))e.onclick=function(){addCal();};
@@ -723,7 +727,7 @@ function glyph(k,c,big){
  case 'lamp':return '<g transform="translate(4 0)"><path fill="'+c+'" d="M8 0C10 5 14 8 14 13a6 6 0 0 1-12 0C2 8 6 5 8 0z"/><path fill="#FFF3C4" d="M8 9c1 2.5 2.6 4 2.6 6a2.6 2.6 0 0 1-5.2 0C5.4 13 7 11.5 8 9z"/></g>';
  }return '';}
 function cheerArt(m,seed){
- var A=CART[m],W=360,H=210,id='cg'+m,h='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+m+'월 그림"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="'+A.g[0]+'"/><stop offset=".55" stop-color="'+A.g[1]+'"/><stop offset="1" stop-color="'+A.g[2]+'"/></linearGradient><radialGradient id="'+id+'h"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="'+id+'b"><feGaussianBlur stdDeviation="14"/></filter></defs>';
+ var A=CART[m],W=360,H=210,id='cg'+m,h='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+m+'월 그림"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="'+A.g[0]+'"/><stop offset=".55" stop-color="'+A.g[1]+'"/><stop offset="1" stop-color="'+A.g[2]+'"/></linearGradient><radialGradient id="'+id+'h"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="'+id+'b" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter></defs>';
  h+='<rect width="'+W+'" height="'+H+'" fill="url(#'+id+')"/>';
  var r=seed>>>0;function R(){r=(Math.imul(r^(r>>>15),2246822507)+0x6D2B79F5)>>>0;return (r%10000)/10000;}
  for(var b=0;b<4;b++)h+='<circle class="bg" cx="'+(R()*W).toFixed(0)+'" cy="'+(R()*H*.8).toFixed(0)+'" r="'+(30+R()*50).toFixed(0)+'" fill="#fff" opacity="'+(.10+R()*.14).toFixed(2)+'" filter="url(#'+id+'b)"/>';
@@ -762,11 +766,12 @@ function showCheer(I){
   (I.pl?'<div class="chr-st"><span class="tag">'+tag+'</span><p>'+line+'</p><div class="chr-bar"><i style="width:'+pct+'%"></i></div><span class="tot">전체 '+n+' / '+READ_DAYS+'일 · '+pct+'%'+(ms.length?' · 밀린 날 '+ms.length+'일':'')+'</span></div>':'')+
   (bk?'<p class="chr-books" style="margin-bottom:4px;font-weight:700;color:var(--ink)">'+I.pm+'월에 함께 걸은 길</p>'+bk:'')+
   (vt?'<blockquote class="cel-v">'+esc(vt)+'<cite>'+KO[V[0]]+' '+V[1]+':'+V[2]+'</cite></blockquote>':'')+
-  '<button type="button" class="chr-go" id="chrgo">이번 달도 펼치기</button>'+(ms.length?'<button type="button" class="chr-sub" id="chrmiss">밀린 '+ms.length+'일 채우러 가기</button>':'')+
+  '<button type="button" class="chr-go" id="chrgo">이번 달도 펼치기</button>'+(!S.push&&(pushOK()||pushNeedsInstall())?'<button type="button" class="chr-sub" id="chrpush">다음 달부터 알림으로 받기</button>':'')+(ms.length?'<button type="button" class="chr-sub" id="chrmiss">밀린 '+ms.length+'일 채우러 가기</button>':'')+
   '<p class="chr-foot">매달 1일 이후 앱을 처음 열 때 찾아옵니다 · 설정에서 끌 수 있어요</p></div></div>';
  document.body.appendChild(el);
  var close=function(){el.remove();};
  el.querySelector('#chrgo').onclick=function(){close();var t=todayIdx();if(t>=0&&t<LEN)go(t);};
+ var pb=el.querySelector('#chrpush');if(pb)pb.onclick=function(){if(pushNeedsInstall())close();pushOn().then(function(ok){if(ok&&pb.parentNode)pb.remove();});};
  var mb=el.querySelector('#chrmiss');if(mb)mb.onclick=function(){close();go(ms[0]);};
  el.onclick=function(e){if(e.target===el)close();};
  setTimeout(function(){if(el.parentNode)el.querySelector('#chrgo').focus({preventScroll:true});},60);
@@ -776,6 +781,26 @@ function maybeCheer(){
  if(fk>=1&&fk<=12){showCheer(cheerInfo(fk));return;}
  if(S.cheerOff)return;var I=cheerInfo();if(!I||S.cheerSeen===I.key)return;
  S.cheerSeen=I.key;save();showCheer(I);}
+/* ===== 매달 응원 푸시 (서버: Cloudflare Worker) ===== */
+var PUSH_URL='__PUSH_URL__',VAPID_PUB='BBWOinhF3BJNb5G-5uxkRi60GH4Qz1CZiEgF4_tVThOqDmHNIyk6fbipACRYI2ovvbF_J2RFl8_p0r4IEN3L500';
+function pushOK(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:';}
+function pushNeedsInstall(){return IS_IOS&&!isStandalone();}
+function u8(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
+function pushPost(path,body){return fetch(PUSH_URL+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json();});}
+function pushOn(){
+ if(pushNeedsInstall()){toast('아이폰은 홈 화면에 추가한 앱에서 켤 수 있어요');setTimeout(showGuide,600);return Promise.resolve(false);}
+ if(!pushOK()){toast('이 브라우저는 알림을 지원하지 않아요');return Promise.resolve(false);}
+ return Notification.requestPermission().then(function(p){
+  if(p!=='granted'){toast(p==='denied'?'휴대폰 설정에서 이 앱의 알림을 허용해 주세요':'알림을 허용해야 받을 수 있어요');return false;}
+  return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID_PUB)});});})
+  .then(function(sub){var j=sub.toJSON();return pushPost('/subscribe',{sub:j,start:S.start}).then(function(r){if(!r.ok)throw 0;S.push=1;S.pushEp=j.endpoint;S.pushStart=S.start;save();gc('push-on','푸시 켬');toast('매달 1일 아침에 응원을 보내 드릴게요');return true;});});
+ }).catch(function(){toast('알림을 켜지 못했어요. 잠시 뒤 다시 시도해 주세요');return false;});}
+function pushOff(){S.push=0;save();if(!pushOK())return Promise.resolve();
+ return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription();}).then(function(s){if(!s)return;var ep=s.endpoint;return s.unsubscribe().then(function(){return pushPost('/unsubscribe',{endpoint:ep});});}).catch(function(){}).then(function(){S.pushEp='';save();toast('응원 알림을 껐어요');});}
+function pushSync(){if(!S.push||!pushOK()||Notification.permission!=='granted')return;
+ navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID_PUB)});});})
+ .then(function(sub){var j=sub.toJSON();if(j.endpoint===S.pushEp&&S.pushStart===S.start)return;return pushPost('/subscribe',{sub:j,start:S.start}).then(function(r){if(r.ok){S.pushEp=j.endpoint;S.pushStart=S.start;save();}});}).catch(function(){});}
+function pushTest(){if(!S.push||!S.pushEp){toast('먼저 알림을 켜 주세요');return;}pushPost('/test',{endpoint:S.pushEp}).then(function(r){toast(r.ok?'시험 알림을 보냈어요':'보내지 못했어요. 알림을 껐다 켜 보세요');}).catch(function(){toast('보내지 못했어요');});}
 var DB=null;
 function idb(){return new Promise(function(res,rej){if(DB)return res(DB);if(!window.indexedDB)return rej();var q=indexedDB.open('tam-audio',1);q.onupgradeneeded=function(){q.result.createObjectStore('rec');};q.onsuccess=function(){DB=q.result;res(DB);};q.onerror=function(){rej();};});}
 function aget(k){return idb().then(function(db){return new Promise(function(res){var r=db.transaction('rec').objectStore('rec').get(k);r.onsuccess=function(){res(r.result||null);};r.onerror=function(){res(null);};});}).catch(function(){return null;});}
@@ -902,7 +927,7 @@ function gcStart(){var t=ymd(today0());
  if(isStandalone()&&!S.gcInst){S.gcInst=1;save();gc('installed','홈 화면 설치');}}
 function copy(txt){try{navigator.clipboard.writeText(txt).then(function(){toast('복사했습니다')},function(){toast('복사하지 못했습니다')});}catch(x){toast('복사하지 못했습니다')}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){tab=b.dataset.tab;render();window.scrollTo(0,0);}});
-applySet();render();try{gcStart();}catch(x){}if(S.lang!=='ko')loadEN(function(){render();});var GN=null;try{GN=JSON.parse(localStorage.getItem('tam.giftNew')||'null');localStorage.removeItem('tam.giftNew');}catch(e){}
+applySet();render();try{gcStart();}catch(x){}try{pushSync();}catch(x){}if(S.lang!=='ko')loadEN(function(){render();});var GN=null;try{GN=JSON.parse(localStorage.getItem('tam.giftNew')||'null');localStorage.removeItem('tam.giftNew');}catch(e){}
 if(GN){S.gift=GN;save();showLetter(GN);}else showLetter();
 try{if(IS_KAKAO&&!sessionStorage.getItem('tam.kx')){sessionStorage.setItem('tam.kx','1');setTimeout(function(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0]);},400);}
  else if(IS_IOS&&!IS_KAKAO&&!IS_INAPP&&!isInstalled()&&!S.iosGuide){S.iosGuide=1;save();setTimeout(showGuide,1800);}}catch(x){}
