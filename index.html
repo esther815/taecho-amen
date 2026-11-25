@@ -304,6 +304,35 @@ details.cell-d[open] .chev{transform:rotate(90deg)}
 .cel-card button{margin-top:18px;min-height:46px;padding:0 24px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:0.9375rem}
 .toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:0.875rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
 .toast.show{opacity:1}
+/* ===== 매달 응원 카드 ===== */
+.chr{position:fixed;inset:0;z-index:65;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(14,20,36,.42);animation:chf .3s ease}
+@keyframes chf{0%{opacity:0}100%{opacity:1}}
+.chr-card{width:100%;max-width:380px;max-height:90vh;overflow:auto;background:var(--card);border-radius:28px;box-shadow:0 24px 70px rgba(14,20,36,.32);animation:pop .55s cubic-bezier(.2,1.3,.4,1)}
+.chr-art{position:relative;display:block;line-height:0}
+.chr-art svg{display:block;width:100%;height:auto}
+.chr-art .fl{animation:chfl 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes chfl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(8deg)}}
+.chr-art .bg{animation:chbg 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes chbg{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.chr-art .fl,.chr-art .bg,.chr,.chr-card{animation:none}}
+.chr-m{position:absolute;left:22px;bottom:16px;font-family:var(--serif);font-size:2.25rem;line-height:1;letter-spacing:-.03em;color:#fff;text-shadow:0 2px 14px rgba(20,20,50,.35)}
+.chr-m small{display:block;font-family:var(--sans);font-size:0.6562rem;letter-spacing:.24em;font-weight:700;margin-bottom:6px;opacity:.9}
+.chr-body{padding:20px 22px 22px}
+.chr-body>small{display:block;font-size:0.75rem;letter-spacing:.1em;color:var(--accent);font-weight:700}
+.chr-t{display:block;font-family:var(--serif);font-weight:400;font-size:1.375rem;line-height:1.5;letter-spacing:-.02em;margin:10px 0 8px;color:var(--ink);word-break:keep-all}
+.chr-s{margin:0 0 16px;font-size:0.9062rem;line-height:1.7;color:var(--ink2)}
+.chr-st{background:var(--soft);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.chr-st .tag{display:inline-block;font-size:0.6875rem;font-weight:700;letter-spacing:.06em;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.chr-st p{margin:0;font-size:0.875rem;line-height:1.65;color:var(--ink)}
+.chr-bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.chr-bar i{display:block;height:100%;border-radius:3px;background:var(--acc-grad,var(--accent))}
+.chr-st .tot{font-size:0.75rem;color:var(--mute)}
+.chr-books{margin:0 0 12px;font-size:0.8125rem;line-height:1.7;color:var(--ink2)}
+.chr-books em{font-style:normal;font-weight:700;color:var(--accent);margin-right:6px}
+.chr-card .cel-v{margin:0 0 4px;font-size:0.875rem;line-height:1.7}
+.chr-go{display:block;width:100%;min-height:52px;margin-top:16px;border:0;border-radius:999px;background:var(--acc-grad,var(--accent));color:#fff;font-size:1rem;font-weight:700;box-shadow:0 10px 24px var(--acc-shadow,transparent)}
+.chr-sub{display:block;width:100%;min-height:46px;margin-top:8px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--accent);font-size:0.9375rem;font-weight:700}
+.chr-foot{margin:12px 0 0;text-align:center;font-size:0.6875rem;color:var(--mute);line-height:1.6}
 </style>
 </head>
 <body>
@@ -439,7 +468,7 @@ function showLetter(gift){
  ctaHtml()+
  '<div class="lt-foot"><p>성경 본문: 성경전서 개역한글판 © 대한성서공회 1961</p><p>© 주니어솔로몬. 주니어솔로몬은 등록상표(상표등록 제40-1582862호)입니다.</p></div></div>';
  document.body.appendChild(el);
- bindInstall(el);el.querySelector('#ltgo').onclick=function(){S.seenLetter=1;save();el.remove();window.scrollTo(0,0);};
+ bindInstall(el);el.querySelector('#ltgo').onclick=function(){S.seenLetter=1;save();el.remove();window.scrollTo(0,0);setTimeout(maybeCheer,350);};
 }
 function janStart(){return START.getMonth()===0&&START.getDate()===1;}
 function eraIdx(i){return janStart()?Math.min(11,cycMonth(i)):Math.min(11,Math.floor(i*12/LEN));}
@@ -515,7 +544,9 @@ function vSet(){
  h+='<section class="grp"><h2>영혼의 알람시계</h2><div class="cells">'+
   '<label class="cell"><div><b>알람 켜기</b><span class="d">정한 시각까지 오늘의 말씀을 펼치지 않았다면 알려 드려요</span></div><input type="checkbox" class="sw" id="alon"'+(al.on?' checked':'')+' aria-label="알람 켜기"></label>'+
   '<div class="cell"><b>알람 시각</b><input type="time" id="altime" value="'+esc(al.time)+'" aria-label="알람 시각"></div>'+
-  '<button class="cell" type="button" id="alcal"><div><b>휴대폰 캘린더에 매일 알람 넣기</b><span class="d">앱을 열지 않아도 이 시각에 휴대폰이 알려 줍니다</span></div>'+chev+'</button></div></section>';
+  '<button class="cell" type="button" id="alcal"><div><b>휴대폰 캘린더에 매일 알람 넣기</b><span class="d">앱을 열지 않아도 이 시각에 휴대폰이 알려 줍니다</span></div>'+chev+'</button>'+
+   '<label class="cell"><div><b>매달 응원 카드</b><span class="d">매달 1일 이후 처음 열 때, 지난달 걸음을 돌아보는 카드를 보여 드려요</span></div><input type="checkbox" class="sw" id="chon"'+(S.cheerOff?'':' checked')+' aria-label="매달 응원 카드"></label>'+
+   '<button class="cell" type="button" id="chview"><b>이달의 응원 카드 보기</b>'+chev+'</button></div></section>';
  h+='<section class="grp"><h2>나의 일독</h2><div class="cells">'+
   '<div class="cell"><div><b>시작일</b><span class="d">'+fmtDate(START,true)+'부터 1년</span></div><input type="date" id="sd" value="'+S.start+'" aria-label="시작일"></div>'+
   '<div class="cell"><span class="d" style="margin:0">빠르게 바꾸기</span><div class="mini"><button type="button" id="sdjan">1월 1일</button><button type="button" id="sdtoday">오늘부터</button></div></div>'+
@@ -566,7 +597,9 @@ function bind(){
  if(e=document.getElementById('giftopen'))e.onclick=function(){showGift();};
  if(e=document.getElementById('ltshow'))e.onclick=function(){showLetter();};
  var ao=document.getElementById('alon');if(ao)ao.onchange=function(){S.alarm=S.alarm||{time:'21:00'};S.alarm.on=ao.checked;save();toast(ao.checked?'알람을 켰어요 · '+S.alarm.time:'알람을 껐어요');};
- var at=document.getElementById('altime');if(at)at.onchange=function(){if(!at.value)return;S.alarm=S.alarm||{on:true};S.alarm.time=at.value;save();toast('알람 시각 · '+at.value);};
+ var cho=document.getElementById('chon');if(cho)cho.onchange=function(){S.cheerOff=!cho.checked;save();toast(cho.checked?'매달 응원 카드를 켰어요':'매달 응원 카드를 껐어요');};
+  var chv=document.getElementById('chview');if(chv)chv.onclick=function(){var I=cheerInfo();if(I)showCheer(I);else toast('첫 달을 지나면 1일에 찾아와요');};
+  var at=document.getElementById('altime');if(at)at.onchange=function(){if(!at.value)return;S.alarm=S.alarm||{on:true};S.alarm.time=at.value;save();toast('알람 시각 · '+at.value);};
  if(e=document.getElementById('alcal'))e.onclick=function(){addCal();};
  var rsw=document.getElementById('recsw');if(rsw)rsw.onchange=function(){S.rec=rsw.checked;save();toast(rsw.checked?'녹음 모드를 켰어요':'녹음 모드를 껐어요');};
  document.querySelectorAll('[data-rec]').forEach(function(b){b.onclick=function(){S.rec=b.dataset.rec==='1';save();render();}});
@@ -647,6 +680,102 @@ function celebrate(i,o){
  setTimeout(function(){if(cel.parentNode)cel.querySelector('button').focus();},50);
 }
 window.__celebrate=function(i,o){celebrate(i,o||{n:1});};
+/* ===== 매달 응원 카드: 매달 1일 이후 처음 열 때 한 번 ===== */
+var CHEER=[null,
+ {t:'한 달 만에 창조에서 족장 시대까지 건너왔어요.',s:'1월의 결심이 2월까지 살아남았다면, 그건 이미 습관입니다.',v:[18,1,2]},
+ {t:'요셉은 꿈을 꾸었고, 당신은 성경을 펼쳤습니다.',s:'이제 애굽을 나와 광야로 갑니다. 두 달을 지나온 걸음이면 충분합니다.',v:[1,14,14]},
+ {t:'레위기를 지나왔다면, 큰 고개 하나를 넘은 거예요.',s:'광야에서도 만나는 날마다 내렸습니다. 오늘 몫만 펼치면 됩니다.',v:[18,37,5]},
+ {t:'요단을 건넜어요. 여기서부터 약속의 땅입니다.',s:'광야 40년 끝에 들어선 땅처럼, 넉 달의 걸음이 여기까지 왔습니다.',v:[5,1,9]},
+ {t:'왕이 없던 시대를 지나, 왕을 세우는 이야기까지 왔어요.',s:'‘각각 그 소견에 옳은대로’ 살던 시대를 읽으며, 내 기준을 한 번 돌아보는 달.',v:[8,16,7]},
+ {t:'목동 다윗이 왕이 되었고, 1년은 반환점을 돌았어요.',s:'여섯 달을 걸어왔습니다. 남은 여섯 달도 지금처럼, 하루 한 걸음.',v:[18,23,1]},
+ {t:'지혜를 읽은 달, 그리고 나라가 둘로 나뉜 달.',s:'지혜를 알고도 갈라지는 게 사람입니다. 그래서 날마다 다시 읽습니다.',v:[20,3,1]},
+ {t:'요나도 도망쳤다가 돌아왔어요.',s:'밀린 날이 있다면 그냥 돌아오면 됩니다. 물고기 배 속보다는 훨씬 가까운 곳에서.',v:[27,6,3]},
+ {t:'이사야의 긴 예언 속으로 들어섰어요.',s:'선지자들의 경고는 무겁지만, 그 끝에는 언제나 위로가 기다립니다.',v:[22,40,31]},
+ {t:'눈물의 선지자 예레미야를 만나는 달이에요.',s:'남은 건 두 달. 여기까지 온 걸음이 아까워서라도, 계속.',v:[23,29,11]},
+ {t:'무너진 성 앞에서도 ‘주의 성실이 크도소이다’라고 노래했어요.',s:'이제 마지막 한 달. 아멘까지 서른 날 남짓 남았습니다.',v:[24,3,22]},
+ {t:'태초에서 아멘까지, 1년을 걸어왔어요.',s:'다 읽었든 조금 남았든, 이 1년은 헛되지 않았습니다. 새 1년이 기다립니다.',v:[65,22,21]}];
+var CART={
+ 1:{g:['#1F2A55','#4A5A9E','#A9B8E8'],k:'snow',c:['#FFFFFF','#DCE6FF','#BFD0FF'],en:'JANUARY'},
+ 2:{g:['#3B3566','#8C6FB0','#F2C7D8'],k:'flower',c:['#FFFFFF','#FFE3EC','#F7C6D6'],en:'FEBRUARY'},
+ 3:{g:['#A9D9B8','#E9F1C9','#FFF6EC'],k:'sprout',c:['#3F8F5A','#6DB37E','#9BCB7A'],t:'#2F5E3E',en:'MARCH'},
+ 4:{g:['#F2A3BD','#FFD3DD','#FFF4F2'],k:'flower',c:['#FFFFFF','#FFC2D4','#F59AB8'],t:'#8A3355',en:'APRIL'},
+ 5:{g:['#9FD8AE','#F4EBA8','#FFF8E6'],k:'butterfly',c:['#F3A64F','#E46F8E','#8C7AD9','#56A6D8'],t:'#3E6B3A',en:'MAY'},
+ 6:{g:['#6CC9C0','#BDEBDD','#FFF4CC'],k:'sun',c:['#FFC94D','#FFB13D','#FFE08A'],t:'#1E5E57',en:'JUNE'},
+ 7:{g:['#3E9FCB','#93D6E6','#E6F7F4'],k:'bubble',c:['#FFFFFF','#DFF6FF','#BDEBFF'],t:'#1C5878',en:'JULY'},
+ 8:{g:['#122A52','#2C6489','#F0C383'],k:'star',c:['#FFE6A6','#FFFFFF','#FFD27A'],en:'AUGUST'},
+ 9:{g:['#232A63','#5B4E9E','#F3A88A'],k:'moon',c:['#FFE3A3','#FFF6DE','#FFCB7A'],en:'SEPTEMBER'},
+ 10:{g:['#E9925A','#F5C893','#FFF1DE'],k:'maple',c:['#C9471F','#E8862E','#F2B53E','#A83A23'],t:'#8A3E1A',en:'OCTOBER'},
+ 11:{g:['#7A4E36','#C98E62','#F5E1C8'],k:'leaf',c:['#E7A04B','#C66A34','#F2C77A','#8E4A2A'],en:'NOVEMBER'},
+ 12:{g:['#151C45','#38468A','#C6B4EE'],k:'lamp',c:['#FFC85A','#FFE08A','#FFB347'],en:'DECEMBER'}};
+function glyph(k,c,big){
+ switch(k){
+ case 'snow':return '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M9 4l3 2 3-2" fill="none" stroke="'+c+'" stroke-width="'+(big?1.3:1.8)+'" stroke-linecap="round"/>';
+ case 'flower':if(!big)return '<ellipse cx="12" cy="12" rx="5" ry="8.5" fill="'+c+'"/>';var f='';for(var a=0;a<5;a++)f+='<ellipse cx="12" cy="6.6" rx="3.9" ry="5.6" fill="'+c+'" transform="rotate('+(a*72)+' 12 12)"/>';return f+'<circle cx="12" cy="12" r="2.6" fill="#F6C760"/>';
+ case 'sprout':return '<path d="M12 22V11" stroke="'+c+'" stroke-width="2" fill="none" stroke-linecap="round"/><path fill="'+c+'" d="M12 12C12 6 8 3 3 3c0 5 3 9 9 9zM12 10c0-4 3-7 9-7 0 5-3 7-9 7z"/>';
+ case 'butterfly':return '<g transform="translate(0 2) scale(.75)"><path fill="'+c+'" d="M16 12C13 4 6 0 3 3s1 9 6 10c-5 1-7 6-4 8s8-1 11-9c3 8 8 11 11 9s1-7-4-8c5-1 9-7 6-10s-10 1-13 9z"/><rect x="15.2" y="5" width="1.6" height="14" rx=".8" fill="#18233A" opacity=".45"/></g>';
+ case 'sun':return '<g fill="none" stroke="'+c+'" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="'+c+'"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g>';
+ case 'bubble':return '<circle cx="12" cy="12" r="9" fill="rgba(255,255,255,.18)" stroke="'+c+'" stroke-width="1.6"/><circle cx="8.6" cy="8.4" r="2" fill="#fff" opacity=".9"/>';
+ case 'star':return '<path fill="'+c+'" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/>';
+ case 'sparkle':return '<path fill="'+c+'" d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/>';
+ case 'moon':return '<path fill="'+c+'" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>';
+ case 'maple':return '<path fill="'+c+'" d="M12 2l1.6 4.2 3-1.6-.8 4.6 4.2-.6-2.4 3.4 3.4 1.6-4.4 1.4 1 3.2-4.2-1.6L12 22l-1.4-5.4-4.2 1.6 1-3.2L3 13.6l3.4-1.6L4 8.6l4.2.6-.8-4.6 3 1.6z"/>';
+ case 'leaf':return '<path fill="'+c+'" d="M20 3C10 3 4 8 4 15c0 2 .6 3.6 1.6 5 1-4 4-8 9-10-4 3-6.5 6.5-7.4 10.6C8.6 21.5 10 22 12 22c6 0 9-6 8-19z"/>';
+ case 'lamp':return '<g transform="translate(4 0)"><path fill="'+c+'" d="M8 0C10 5 14 8 14 13a6 6 0 0 1-12 0C2 8 6 5 8 0z"/><path fill="#FFF3C4" d="M8 9c1 2.5 2.6 4 2.6 6a2.6 2.6 0 0 1-5.2 0C5.4 13 7 11.5 8 9z"/></g>';
+ }return '';}
+function cheerArt(m,seed){
+ var A=CART[m],W=360,H=210,id='cg'+m,h='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+m+'월 그림"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="'+A.g[0]+'"/><stop offset=".55" stop-color="'+A.g[1]+'"/><stop offset="1" stop-color="'+A.g[2]+'"/></linearGradient><radialGradient id="'+id+'h"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="'+id+'b"><feGaussianBlur stdDeviation="14"/></filter></defs>';
+ h+='<rect width="'+W+'" height="'+H+'" fill="url(#'+id+')"/>';
+ var r=seed>>>0;function R(){r=(Math.imul(r^(r>>>15),2246822507)+0x6D2B79F5)>>>0;return (r%10000)/10000;}
+ for(var b=0;b<4;b++)h+='<circle class="bg" cx="'+(R()*W).toFixed(0)+'" cy="'+(R()*H*.8).toFixed(0)+'" r="'+(30+R()*50).toFixed(0)+'" fill="#fff" opacity="'+(.10+R()*.14).toFixed(2)+'" filter="url(#'+id+'b)"/>';
+ h+='<path d="M0 '+(H-34)+'C70 '+(H-62)+' 140 '+(H-20)+' 210 '+(H-40)+'S320 '+(H-64)+' '+W+' '+(H-46)+'V'+H+'H0z" fill="#fff" opacity=".22"/><path d="M0 '+(H-14)+'C90 '+(H-40)+' 200 '+(H-6)+' '+W+' '+(H-26)+'V'+H+'H0z" fill="#fff" opacity=".18"/>';
+ var cx=262,cy=92,S2=3.6;
+ h+='<circle cx="'+cx+'" cy="'+cy+'" r="62" fill="url(#'+id+'h)"/>';
+ h+='<g class="bg"><g transform="translate('+(cx-12*S2)+' '+(cy-12*S2)+') scale('+S2+')">'+glyph(A.k,A.c[0],true)+'</g></g>';
+ var small=A.k==='flower'||A.k==='lamp'||A.k==='moon'?(A.k==='moon'?'star':A.k):A.k;
+ for(var n=0;n<15;n++){var x=12+R()*(W-24),y=10+R()*(H-60);if((Math.abs(x-cx)<58&&Math.abs(y-cy)<58)||(x<150&&y>110))continue;
+  var s=(.5+R()*.7),rot=(R()*360).toFixed(0),kk=(n%5===4)?'sparkle':small,c=kk==='sparkle'?'#FFFFFF':A.c[n%A.c.length];
+  h+='<g transform="translate('+x.toFixed(0)+' '+y.toFixed(0)+')"><g class="fl" style="animation-delay:-'+(R()*4.8).toFixed(2)+'s;animation-duration:'+(3.8+R()*2.6).toFixed(1)+'s"><g transform="rotate('+rot+') scale('+s.toFixed(2)+') translate(-12 -12)" opacity="'+(kk==='sparkle'?.85:.92)+'">'+glyph(kk,c,false)+'</g></g></g>';}
+ return h+'</svg>';}
+function cheerInfo(forceK){
+ var t=today0(),k=forceK||((t.getFullYear()-START.getFullYear())*12+t.getMonth()-START.getMonth());
+ if(!forceK&&(k<1||k>12||(k===12&&todayIdx()>=LEN+31)))return null;
+ if(!CHEER[k])return null;
+ var pmS,pmE;if(forceK){pmS=new Date(START.getFullYear(),START.getMonth()+k-1,1);pmE=new Date(START.getFullYear(),START.getMonth()+k,1);}else{pmS=new Date(t.getFullYear(),t.getMonth()-1,1);pmE=new Date(t.getFullYear(),t.getMonth(),1);}
+ var a=Math.max(0,Math.round((pmS-START)/864e5)),e=Math.min(LEN,Math.round((pmE-START)/864e5)),pl=0,rd=0,dn=DONE(),ot=[],nt=[],ps=[];
+ for(var i=a;i<e;i++){if(!PLAN[i].length)continue;pl++;if(dn[i])rd++;PLAN[i].forEach(function(s){if(s[0]==='ps')ps.push(s[2]);else{var L=s[0]==='ot'?ot:nt,nm=KO[s[1]];if(L.indexOf(nm)<0)L.push(nm);}});}
+ var cal=forceK?pmE.getMonth()+1:t.getMonth()+1;
+ return {k:k,key:forceK?'preview':ymd(t).slice(0,7),m:cal,pm:pmS.getMonth()+1,pl:pl,rd:rd,ot:ot,nt:nt,ps:ps};}
+function showCheer(I){
+ if(!I||document.querySelector('.chr'))return;
+ var C=CHEER[I.k],n=0,dn=DONE();for(var q in dn)if(dn[q])n++;var pct=Math.round(n*100/READ_DAYS),ms=missed();
+ var tag,line;
+ if(!I.pl){tag='';line='';}
+ else if(I.rd===I.pl){tag=I.pm+'월 완주';line=I.pm+'월에 읽을 '+I.pl+'일을 하루도 빠짐없이 읽었어요. 정말 잘하셨어요.';}
+ else if(I.rd>=I.pl*0.7){tag='거의 다 왔어요';line=I.pm+'월에 읽을 '+I.pl+'일 중 '+I.rd+'일을 읽었어요. 몇 걸음만 채우면 완주입니다.';}
+ else if(I.rd>0){tag='한 걸음씩';line=I.pm+'월에 읽을 '+I.pl+'일 중 '+I.rd+'일을 읽었어요. 읽은 날만큼 분명히 나아갔습니다.';}
+ else{tag='다시 시작';line=I.pm+'월은 쉬어 갔네요. 괜찮아요, 오늘이 다시 펼치기 좋은 날입니다.';}
+ var bk='';if(I.ot.length||I.nt.length||I.ps.length){bk='<p class="chr-books">'+(I.ot.length?'<em>구약</em>'+I.ot.join(' · ')+'<br>':'')+(I.nt.length?'<em>신약</em>'+I.nt.join(' · ')+'<br>':'')+(I.ps.length?'<em>시편</em>'+Math.min.apply(null,I.ps)+'–'+Math.max.apply(null,I.ps)+'편':'')+'</p>';}
+ var V=C.v,vt=BIB[V[0]]&&BIB[V[0]][V[1]-1]?BIB[V[0]][V[1]-1][V[2]-1]:'';
+ var el=document.createElement('div');el.className='chr';el.setAttribute('role','dialog');el.setAttribute('aria-label',I.m+'월의 응원');
+ el.innerHTML='<div class="chr-card"><div class="chr-art">'+cheerArt(I.m,hsh(S.start+'c'+I.k))+'<span class="chr-m" style="color:'+(CART[I.m].t||'#fff')+(CART[I.m].t?';text-shadow:0 1px 10px rgba(255,255,255,.6)':'')+'"><small>'+CART[I.m].en+'</small>'+I.m+'월</span></div><div class="chr-body">'+
+  '<small>'+I.m+'월의 응원 · '+I.k+'번째 달을 지나며</small><b class="chr-t">'+esc(C.t)+'</b><p class="chr-s">'+esc(C.s)+'</p>'+
+  (I.pl?'<div class="chr-st"><span class="tag">'+tag+'</span><p>'+line+'</p><div class="chr-bar"><i style="width:'+pct+'%"></i></div><span class="tot">전체 '+n+' / '+READ_DAYS+'일 · '+pct+'%'+(ms.length?' · 밀린 날 '+ms.length+'일':'')+'</span></div>':'')+
+  (bk?'<p class="chr-books" style="margin-bottom:4px;font-weight:700;color:var(--ink)">'+I.pm+'월에 함께 걸은 길</p>'+bk:'')+
+  (vt?'<blockquote class="cel-v">'+esc(vt)+'<cite>'+KO[V[0]]+' '+V[1]+':'+V[2]+'</cite></blockquote>':'')+
+  '<button type="button" class="chr-go" id="chrgo">이번 달도 펼치기</button>'+(ms.length?'<button type="button" class="chr-sub" id="chrmiss">밀린 '+ms.length+'일 채우러 가기</button>':'')+
+  '<p class="chr-foot">매달 1일 이후 앱을 처음 열 때 찾아옵니다 · 설정에서 끌 수 있어요</p></div></div>';
+ document.body.appendChild(el);
+ var close=function(){el.remove();};
+ el.querySelector('#chrgo').onclick=function(){close();var t=todayIdx();if(t>=0&&t<LEN)go(t);};
+ var mb=el.querySelector('#chrmiss');if(mb)mb.onclick=function(){close();go(ms[0]);};
+ el.onclick=function(e){if(e.target===el)close();};
+ setTimeout(function(){if(el.parentNode)el.querySelector('#chrgo').focus({preventScroll:true});},60);
+ try{gc('cheer-'+I.k,'월간 응원 카드');}catch(x){}}
+function maybeCheer(){
+ var fk=+((location.hash.match(/cheer=(\d+)/)||[])[1]||0);
+ if(fk>=1&&fk<=12){showCheer(cheerInfo(fk));return;}
+ if(S.cheerOff)return;var I=cheerInfo();if(!I||S.cheerSeen===I.key)return;
+ S.cheerSeen=I.key;save();showCheer(I);}
 var DB=null;
 function idb(){return new Promise(function(res,rej){if(DB)return res(DB);if(!window.indexedDB)return rej();var q=indexedDB.open('tam-audio',1);q.onupgradeneeded=function(){q.result.createObjectStore('rec');};q.onsuccess=function(){DB=q.result;res(DB);};q.onerror=function(){rej();};});}
 function aget(k){return idb().then(function(db){return new Promise(function(res){var r=db.transaction('rec').objectStore('rec').get(k);r.onsuccess=function(){res(r.result||null);};r.onerror=function(){res(null);};});}).catch(function(){return null;});}
