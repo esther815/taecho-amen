@@ -546,8 +546,8 @@ function vSet(){
   '<div class="cell"><b>알람 시각</b><input type="time" id="altime" value="'+esc(al.time)+'" aria-label="알람 시각"></div>'+
   '<button class="cell" type="button" id="alcal"><div><b>휴대폰 캘린더에 매일 알람 넣기</b><span class="d">앱을 열지 않아도 이 시각에 휴대폰이 알려 줍니다</span></div>'+chev+'</button>'+
    '<label class="cell"><div><b>매달 응원 카드</b><span class="d">매달 1일 이후 처음 열 때, 지난달 걸음을 돌아보는 카드를 보여 드려요</span></div><input type="checkbox" class="sw" id="chon"'+(S.cheerOff?'':' checked')+' aria-label="매달 응원 카드"></label>'+
-   '<label class="cell"><div><b>매달 1일 응원 알림</b><span class="d">'+(pushNeedsInstall()?'홈 화면에 추가한 앱에서 켤 수 있어요':'앱을 열지 않아도 매달 1일 아침 휴대폰 알림으로 응원을 보내 드려요')+'</span></div><input type="checkbox" class="sw" id="pson"'+(S.push?' checked':'')+' aria-label="매달 1일 응원 알림"></label>'+
-   (S.push?'<button class="cell" type="button" id="pstest"><b>시험 알림 보내기</b>'+chev+'</button>':'')+
+   (pushReady()?'<label class="cell"><div><b>매달 1일 응원 알림</b><span class="d">'+(pushNeedsInstall()?'홈 화면에 추가한 앱에서 켤 수 있어요':'앱을 열지 않아도 매달 1일 아침 휴대폰 알림으로 응원을 보내 드려요')+'</span></div><input type="checkbox" class="sw" id="pson"'+(S.push?' checked':'')+' aria-label="매달 1일 응원 알림"></label>':'')+
+   (S.push&&pushReady()?'<button class="cell" type="button" id="pstest"><b>시험 알림 보내기</b>'+chev+'</button>':'')+
    '<button class="cell" type="button" id="chview"><b>이달의 응원 카드 보기</b>'+chev+'</button></div></section>';
  h+='<section class="grp"><h2>나의 일독</h2><div class="cells">'+
   '<div class="cell"><div><b>시작일</b><span class="d">'+fmtDate(START,true)+'부터 1년</span></div><input type="date" id="sd" value="'+S.start+'" aria-label="시작일"></div>'+
@@ -766,7 +766,7 @@ function showCheer(I){
   (I.pl?'<div class="chr-st"><span class="tag">'+tag+'</span><p>'+line+'</p><div class="chr-bar"><i style="width:'+pct+'%"></i></div><span class="tot">전체 '+n+' / '+READ_DAYS+'일 · '+pct+'%'+(ms.length?' · 밀린 날 '+ms.length+'일':'')+'</span></div>':'')+
   (bk?'<p class="chr-books" style="margin-bottom:4px;font-weight:700;color:var(--ink)">'+I.pm+'월에 함께 걸은 길</p>'+bk:'')+
   (vt?'<blockquote class="cel-v">'+esc(vt)+'<cite>'+KO[V[0]]+' '+V[1]+':'+V[2]+'</cite></blockquote>':'')+
-  '<button type="button" class="chr-go" id="chrgo">이번 달도 펼치기</button>'+(!S.push&&(pushOK()||pushNeedsInstall())?'<button type="button" class="chr-sub" id="chrpush">다음 달부터 알림으로 받기</button>':'')+(ms.length?'<button type="button" class="chr-sub" id="chrmiss">밀린 '+ms.length+'일 채우러 가기</button>':'')+
+  '<button type="button" class="chr-go" id="chrgo">이번 달도 펼치기</button>'+(!S.push&&pushReady()&&(pushOK()||pushNeedsInstall())?'<button type="button" class="chr-sub" id="chrpush">다음 달부터 알림으로 받기</button>':'')+(ms.length?'<button type="button" class="chr-sub" id="chrmiss">밀린 '+ms.length+'일 채우러 가기</button>':'')+
   '<p class="chr-foot">매달 1일 이후 앱을 처음 열 때 찾아옵니다 · 설정에서 끌 수 있어요</p></div></div>';
  document.body.appendChild(el);
  var close=function(){el.remove();};
@@ -783,7 +783,8 @@ function maybeCheer(){
  S.cheerSeen=I.key;save();showCheer(I);}
 /* ===== 매달 응원 푸시 (서버: Cloudflare Worker) ===== */
 var PUSH_URL='__PUSH_URL__',VAPID_PUB='BBWOinhF3BJNb5G-5uxkRi60GH4Qz1CZiEgF4_tVThOqDmHNIyk6fbipACRYI2ovvbF_J2RFl8_p0r4IEN3L500';
-function pushOK(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:';}
+function pushReady(){return PUSH_URL.indexOf('__')!==0;}
+function pushOK(){return pushReady()&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:';}
 function pushNeedsInstall(){return IS_IOS&&!isStandalone();}
 function u8(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
 function pushPost(path,body){return fetch(PUSH_URL+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json();});}
