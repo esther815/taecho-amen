@@ -782,7 +782,7 @@ function maybeCheer(){
  if(S.cheerOff)return;var I=cheerInfo();if(!I||S.cheerSeen===I.key)return;
  S.cheerSeen=I.key;save();showCheer(I);}
 /* ===== 매달 응원 푸시 (서버: Cloudflare Worker) ===== */
-var PUSH_URL='__PUSH_URL__',VAPID_PUB='BBWOinhF3BJNb5G-5uxkRi60GH4Qz1CZiEgF4_tVThOqDmHNIyk6fbipACRYI2ovvbF_J2RFl8_p0r4IEN3L500';
+var PUSH_URL='https://taecho-amen-push.jrsolomoncom.workers.dev',VAPID_PUB='BFvyyRH2ZcHpGDUcRV5-926_o0aW5aPftWOZluTCYYZhmfq1yvvpSJkjCAJ11K25JlPUKq0igt_SNmfGiNP8p-Q';
 function pushReady(){return PUSH_URL.indexOf('__')!==0;}
 function pushOK(){return pushReady()&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:';}
 function pushNeedsInstall(){return IS_IOS&&!isStandalone();}
