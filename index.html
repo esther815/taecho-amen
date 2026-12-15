@@ -152,8 +152,14 @@ footer.legal p{margin:0}
 .aud button.rec.on{background:#B3261E;color:#fff}
 .aud .tm{font-size:0.8125rem;color:var(--mute);align-self:center}
 .lt{position:fixed;inset:0;z-index:60;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#232A63 0%,#5B4E9E 26%,#C47FA6 44%,#F3A88A 58%,#FFD7A3 72%,#FBEFDF 100%);color:#2A2440}
-.xg{position:fixed;inset:0;z-index:61;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:linear-gradient(180deg,#232A63 0%,#5B4E9E 26%,#C47FA6 44%,#F3A88A 58%,#FFD7A3 72%,#FBEFDF 100%);color:#FFF8EC;animation:xgIn .6s ease}
+.xg{position:fixed;inset:0;z-index:61;overflow:hidden;background:linear-gradient(180deg,#232A63 0%,#5B4E9E 26%,#C47FA6 44%,#F3A88A 58%,#FFD7A3 72%,#FBEFDF 100%);color:#FFF8EC;animation:xgIn .6s ease}
 @keyframes xgIn{0%{opacity:0}100%{opacity:1}}
+.xg-body{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px}
+.xg-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.xg-snow i{position:absolute;top:-6%;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff 0 60%,rgba(255,255,255,0) 100%);opacity:var(--o);animation:xgSnow var(--d) linear infinite;animation-delay:var(--dl)}
+.xg-snow i.xk{border-radius:0;background:radial-gradient(circle,#FFF6D8 0%,rgba(255,246,216,0) 72%);clip-path:polygon(50% 0%,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0% 50%,39% 39%);animation:xgSnow var(--d) linear infinite,xgTwk 1.9s ease-in-out infinite;animation-delay:var(--dl),0s}
+@keyframes xgSnow{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(55vh) translateX(var(--sx))}100%{transform:translateY(118vh) translateX(0)}}
+@keyframes xgTwk{0%,100%{filter:brightness(.85)}50%{filter:brightness(1.7)}}
 .xg-date{font-size:0.75rem;letter-spacing:.14em;font-weight:700;opacity:.8;margin-bottom:38px;text-transform:uppercase}
 .xg-starwrap{position:relative;width:44px;height:120px;margin-bottom:8px}
 .xg-star{position:absolute;left:50%;top:0;transform:translateX(-50%);filter:drop-shadow(0 0 18px rgba(255,220,160,.6));animation:xgDrop 1.5s cubic-bezier(.22,.7,.3,1) both}
@@ -499,13 +505,16 @@ function letterArt(){return '<svg class="lt-art" viewBox="0 280 1024 700" aria-h
 function ctaHtml(){var t=todayIdx(),ref='';
  if(t<0)ref=fmtDate(START,true)+'에 시작합니다';else if(t>=LEN)ref='이번 1년 일정이 끝났습니다';else ref='오늘 · '+refOf(t);
  return '<div class="lt-cta"><button class="lt-btn" type="button" id="ltgo">'+(S.seenLetter?'오늘의 말씀 펼치기':'1년의 여정 시작하기')+'</button><p class="lt-sub">'+esc(ref)+'</p>'+installBtn('inst')+'</div>';}
+function xgSnowHtml(){var h='',n=42;for(var i=0;i<n;i++){var spark=i%4===0,s=spark?(7+Math.random()*8).toFixed(1):(3+Math.random()*7).toFixed(1),o=(.32+Math.random()*.5).toFixed(2),d=(6+Math.random()*10).toFixed(1),dl=(-(Math.random()*16)).toFixed(1),x=(Math.random()*100).toFixed(1),sx=((Math.random()-.5)*70).toFixed(0);
+  h+='<i class="'+(spark?'xk':'')+'" style="--s:'+s+'px;--o:'+o+';--d:'+d+'s;--dl:'+dl+'s;--x:'+x+'%;--sx:'+sx+'px"'+(spark?' data-sp="1"':'')+'></i>';}
+ return h;}
 function showXmasGreet(next){
  var d=today0(),el=document.createElement('div');el.className='xg';el.setAttribute('role','dialog');el.setAttribute('aria-label','메리 크리스마스 인사');
- el.innerHTML='<p class="xg-date">'+(d.getMonth()+1)+'월 '+d.getDate()+'일 · '+WD[d.getDay()]+'요일 · 오늘의 본문</p>'+
+ el.innerHTML='<div class="xg-snow">'+xgSnowHtml()+'</div><div class="xg-body"><p class="xg-date">'+(d.getMonth()+1)+'월 '+d.getDate()+'일 · '+WD[d.getDay()]+'요일 · 오늘의 본문</p>'+
  '<div class="xg-starwrap"><svg class="xg-star" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg></div>'+
  '<p class="xg-lead">태초부터 영원까지</p>'+
  '<h1 class="xg-title">메리 크리스마스</h1><p class="xg-sub">태초의 말씀이, 아기로 오신 밤</p>'+
- '<button class="xg-go" type="button" aria-label="오늘의 말씀 보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>';
+ '<button class="xg-go" type="button" aria-label="오늘의 말씀 보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>';
  document.body.appendChild(el);
  el.querySelector('.xg-go').onclick=function(){el.remove();if(next)next();};
 }
