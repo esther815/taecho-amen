@@ -38,10 +38,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);word
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
 button{font:inherit;color:inherit;cursor:pointer}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-.top-in{max-width:720px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top-in{max-width:720px;margin:0 auto;padding:12px 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .brand{font-family:var(--serif);font-size:1.188rem;letter-spacing:-.02em;line-height:1.15}
 .brand b{color:var(--accent);font-weight:400}
-.brand small{display:block;font-family:var(--sans);font-size:0.6875rem;letter-spacing:.14em;color:var(--mute);font-weight:700;margin:0 0 2px}
+.brand small{display:inline-block;font-family:var(--sans);font-size:0.625rem;letter-spacing:.06em;color:var(--accent-ink);background:var(--accent);font-weight:700;padding:3px 9px;border-radius:999px;margin:0 0 6px}
 .pill{font-size:0.8125rem;color:var(--ink2);display:flex;align-items:center;gap:8px}
 .pbar{width:72px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;background:var(--accent)}
 main{max-width:720px;margin:0 auto;padding:16px 20px 120px}
@@ -208,7 +208,7 @@ footer.legal p{margin:0}
 .cel-gift{display:block;margin:10px auto 0;border:0;background:none;color:var(--accent);font-size:0.875rem;font-weight:700;min-height:40px;text-decoration:underline;text-underline-offset:3px}
 
 /* ===== 계절 디자인 ===== */
-.top-in{padding:12px 20px 10px}
+.top-in{padding:16px 20px 12px}
 .ring{display:flex;align-items:center;gap:8px;font-size:0.7812rem;color:var(--mute)}
 .ring svg{display:block}
 .hero{position:relative;overflow:hidden;border-radius:30px;padding:22px 20px 18px;margin:6px 0 16px;color:var(--h-ink);isolation:isolate}
@@ -333,30 +333,34 @@ details.cell-d[open] .chev{transform:rotate(90deg)}
 .chr-sub{display:block;width:100%;min-height:46px;margin-top:8px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--accent);font-size:0.9375rem;font-weight:700}
 .chr-foot{margin:12px 0 0;text-align:center;font-size:0.6875rem;color:var(--mute);line-height:1.6}
 .top-r{display:flex;align-items:center;gap:4px}
-.icn-btn{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border:0;background:none;color:var(--accent);border-radius:50%}
+.icn-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border:0;background:none;color:var(--accent);border-radius:50%}
 .icn-btn:active{background:var(--soft)}
 .srch{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column}
 .srch-top{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 12px;border-bottom:1px solid var(--line);background:var(--card)}
-.srch-top input{flex:1;min-height:46px;border:1.5px solid var(--accent);border-radius:14px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:1rem;font-family:var(--sans)}
+.srch-top input{flex:1;min-height:50px;border:1.5px solid var(--accent);border-radius:14px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:1.125rem;font-family:var(--sans)}
 .srch-top input::placeholder{color:var(--mute)}
 .srch-top input:focus{outline:0;box-shadow:0 0 0 3px var(--hl)}
 .srch-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 20px calc(env(safe-area-inset-bottom,0px) + 30px)}
 .srch-body-in{max-width:680px;margin:0 auto}
-.srch-hint{font-size:0.8125rem;color:var(--mute);line-height:1.8;margin:10px 2px}
-.srch-count{font-size:0.75rem;color:var(--mute);margin:0 2px 10px;font-weight:700}
+.srch-hint{font-size:0.9375rem;color:var(--mute);line-height:1.8;margin:12px 2px}
+.srch-count{font-size:0.8125rem;color:var(--mute);margin:0 2px 10px;font-weight:700}
 .srch-bookrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.srch-bookrow button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:0.8125rem;font-weight:700}
+.srch-bookrow button{min-height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:0.9375rem;font-weight:700}
 .srch-chgrid{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.srch-chgrid button{min-width:40px;height:40px;padding:0 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:0.8125rem;font-weight:700}
+.srch-chgrid button{min-width:48px;height:48px;padding:0 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:0.9375rem;font-weight:700}
 .srch-item{display:block;width:100%;text-align:left;border:0;background:none;padding:0;margin:0 0 12px}
-.srch-item .cel-v{margin:0}
+.srch-item .cel-v{margin:0;font-size:1rem}
 .srch-item mark{background:var(--hl);border-radius:3px;padding:0 1px;color:inherit}
-.srch-empty{font-size:0.875rem;color:var(--mute);text-align:center;padding:50px 10px;line-height:1.7}
+.srch-empty{font-size:1rem;color:var(--mute);text-align:center;padding:50px 10px;line-height:1.7}
+.srch-body .grp{margin:0 0 20px}
+.srch-body .grp>h2{font-size:0.8125rem}
+.srch-body .cell{font-size:1.0625rem;min-height:56px}
+.srch-body .cell b{font-size:1.0625rem}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-in">
-<div class="brand"><small>매년 성경 일독</small><b>태초,</b> 그리고 아멘</div>
+<div class="brand"><small>매년 성경 일독</small><div class="bt"><b>태초,</b> 그리고 아멘</div></div>
 <div class="top-r">
 <button class="icn-btn" id="srchbtn" type="button" aria-label="성경 검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
 <div class="ring" aria-live="polite"><svg width="26" height="26" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="4"/><circle id="pb" cx="18" cy="18" r="15" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="94.2" transform="rotate(-90 18 18)"/></svg><span id="pc">0 / 363</span></div>
@@ -604,7 +608,10 @@ function hiMark(s,q){var i=s.indexOf(q);if(i<0)return esc(s);return esc(s.slice(
 function textSearch(q,cap){var out=[];for(var b=0;b<BIB.length;b++){var chs=BIB[b];for(var c=0;c<chs.length;c++){var vs=chs[c];for(var v=0;v<vs.length;v++){if(vs[v]&&vs[v].indexOf(q)>-1){out.push([b,c+1,v+1,vs[v]]);if(out.length>=cap)return out;}}}}return out;}
 function srchGo(b,c,v){var day=CH2DAY[b+'-'+c];if(day===undefined)return;closeSearch();go(day);setTimeout(function(){var key=b+'-'+c+'-'+v,elv=document.getElementById('v-'+key);if(elv){elv.scrollIntoView({block:'center'});elv.classList.add('flash');}},60);}
 function srchHint(){return '<p class="srch-hint">책 이름과 장·절(예: 창세기 1:1, 시 23편)이나 찾고 싶은 낱말을 입력해 보세요. 아래에서 책을 눌러도 됩니다.</p>';}
-function bookGrid(){return '<p class="srch-count">구약 · 39권</p><div class="srch-bookrow">'+KO.slice(0,39).map(function(n,i){return '<button type="button" data-sb="'+i+'">'+n+'</button>';}).join('')+'</div><p class="srch-count">신약 · 27권</p><div class="srch-bookrow">'+KO.slice(39).map(function(n,i){return '<button type="button" data-sb="'+(i+39)+'">'+n+'</button>';}).join('')+'</div>';}
+function bookGrid(){var chev='<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+ var row=function(i){return '<button type="button" class="cell" data-sb="'+i+'"><b>'+KO[i]+'</b>'+chev+'</button>';};
+ return '<section class="grp"><h2>구약 · 39권</h2><div class="cells">'+KO.slice(0,39).map(function(n,i){return row(i);}).join('')+'</div></section>'+
+  '<section class="grp"><h2>신약 · 27권</h2><div class="cells">'+KO.slice(39).map(function(n,i){return row(i+39);}).join('')+'</div></section>';}
 function doSearch(raw){var box=document.getElementById('sqr');if(!box)return;var q=(raw||'').trim();
  if(!q){box.innerHTML='<div class="srch-body-in">'+srchHint()+bookGrid()+'</div>';bindResults(box);return;}
  var ref=parseRef(q),html='';
