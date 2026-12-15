@@ -1059,8 +1059,9 @@ document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function
 document.getElementById('srchbtn').onclick=openSearch;
 applySet();render();try{gcStart();}catch(x){}try{pushSync();}catch(x){}if(S.lang!=='ko')loadEN(function(){render();});var GN=null;try{GN=JSON.parse(localStorage.getItem('tam.giftNew')||'null');localStorage.removeItem('tam.giftNew');}catch(e){}
 var doLetter=function(){if(GN){S.gift=GN;save();showLetter(GN);}else showLetter();};
-var XG_FORCE=/xg=1/.test(location.hash);
-if(XMAS&&(XG_FORCE||S.xgDay!==ymd(today0()))){if(!XG_FORCE){S.xgDay=ymd(today0());save();}showXmasGreet(doLetter);}else doLetter();
+var XG_FORCE=/xg=1/.test(location.hash),XG_TODAY=ymd(today0());
+if(S.xgDay!==XG_TODAY){S.xgDay=XG_TODAY;S.xgCount=0;}
+if(XMAS&&(XG_FORCE||(S.xgCount||0)<3)){if(!XG_FORCE){S.xgCount=(S.xgCount||0)+1;}save();showXmasGreet(doLetter);}else doLetter();
 try{if(IS_KAKAO&&!sessionStorage.getItem('tam.kx')){sessionStorage.setItem('tam.kx','1');setTimeout(function(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0]);},400);}
  else if(IS_IOS&&!IS_KAKAO&&!IS_INAPP&&!isInstalled()&&!S.iosGuide){S.iosGuide=1;save();setTimeout(showGuide,1800);}}catch(x){}
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai$/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}}
