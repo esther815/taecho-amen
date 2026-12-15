@@ -154,11 +154,17 @@ footer.legal p{margin:0}
 .lt{position:fixed;inset:0;z-index:60;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#232A63 0%,#5B4E9E 26%,#C47FA6 44%,#F3A88A 58%,#FFD7A3 72%,#FBEFDF 100%);color:#2A2440}
 .xg{position:fixed;inset:0;z-index:61;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:linear-gradient(180deg,#232A63 0%,#5B4E9E 26%,#C47FA6 44%,#F3A88A 58%,#FFD7A3 72%,#FBEFDF 100%);color:#FFF8EC;animation:xgIn .6s ease}
 @keyframes xgIn{0%{opacity:0}100%{opacity:1}}
-.xg-date{font-size:0.75rem;letter-spacing:.14em;font-weight:700;opacity:.8;margin-bottom:34px;text-transform:uppercase}
-.xg-star{margin-bottom:20px;filter:drop-shadow(0 0 18px rgba(255,220,160,.55))}
-.xg-title{font-family:var(--serif);font-weight:400;font-size:2.125rem;letter-spacing:-.01em;margin:0 0 12px}
-.xg-sub{font-size:0.9375rem;opacity:.92;line-height:1.7;max-width:300px;margin:0 0 46px;word-break:keep-all}
-.xg-go{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#FFF8EC;display:flex;align-items:center;justify-content:center}
+.xg-date{font-size:0.75rem;letter-spacing:.14em;font-weight:700;opacity:.8;margin-bottom:38px;text-transform:uppercase}
+.xg-starwrap{position:relative;width:44px;height:120px;margin-bottom:8px}
+.xg-star{position:absolute;left:50%;top:0;transform:translateX(-50%);filter:drop-shadow(0 0 18px rgba(255,220,160,.6));animation:xgDrop 1.5s cubic-bezier(.22,.7,.3,1) both}
+.xg-star::after{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:70px;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,244,222,0),rgba(255,244,222,.75));animation:xgTrail 1.5s cubic-bezier(.22,.7,.3,1) both}
+@keyframes xgDrop{0%{top:-96px;opacity:0}55%{opacity:1}100%{top:76px;opacity:1}}
+@keyframes xgTrail{0%,8%{opacity:0}18%{opacity:.9}100%{opacity:0}}
+.xg-lead{font-size:0.9375rem;letter-spacing:.04em;opacity:0;margin:0 0 6px;animation:xgFade .8s ease .9s both}
+@keyframes xgFade{0%{opacity:0;transform:translateY(4px)}100%{opacity:.88;transform:translateY(0)}}
+.xg-title{font-family:var(--serif);font-weight:400;font-size:2.125rem;letter-spacing:-.01em;margin:0 0 12px;opacity:0;animation:xgFade .8s ease 1.05s both}
+.xg-sub{font-size:0.9375rem;opacity:0;line-height:1.7;max-width:300px;margin:0 0 46px;word-break:keep-all;animation:xgFade .8s ease 1.2s both}
+.xg-go{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#FFF8EC;display:flex;align-items:center;justify-content:center;opacity:0;animation:xgFade .8s ease 1.35s both}
 .xg-go:active{background:rgba(255,255,255,.26)}
 .lt::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .lt-in{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 28px) 20px calc(env(safe-area-inset-bottom,0px) + 40px);position:relative;z-index:1}
@@ -496,7 +502,8 @@ function ctaHtml(){var t=todayIdx(),ref='';
 function showXmasGreet(next){
  var d=today0(),el=document.createElement('div');el.className='xg';el.setAttribute('role','dialog');el.setAttribute('aria-label','메리 크리스마스 인사');
  el.innerHTML='<p class="xg-date">'+(d.getMonth()+1)+'월 '+d.getDate()+'일 · '+WD[d.getDay()]+'요일 · 오늘의 본문</p>'+
- '<svg class="xg-star" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg>'+
+ '<div class="xg-starwrap"><svg class="xg-star" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg></div>'+
+ '<p class="xg-lead">태초부터 영원까지</p>'+
  '<h1 class="xg-title">메리 크리스마스</h1><p class="xg-sub">태초의 말씀이, 아기로 오신 밤</p>'+
  '<button class="xg-go" type="button" aria-label="오늘의 말씀 보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>';
  document.body.appendChild(el);
