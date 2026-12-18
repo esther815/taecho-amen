@@ -232,7 +232,8 @@ footer.legal p{margin:0}
 
 /* ===== 계절 디자인 ===== */
 .top-in{padding:16px 20px 12px}
-.ring{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:48px;height:50px;flex:none;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-family:var(--sans);font-size:0.625rem;font-weight:800}
+.ring{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:48px;height:50px;flex:none;border:0;padding:0;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-family:var(--sans);font-size:0.625rem;font-weight:800}
+.ring:active{opacity:.85}
 .ring svg{display:block}
 .hero{position:relative;overflow:hidden;border-radius:30px;padding:22px 20px 18px;margin:6px 0 16px;color:var(--h-ink);isolation:isolate}
 .hero .bl{position:absolute;border-radius:50%;filter:blur(38px);z-index:-2}
@@ -393,7 +394,7 @@ details.cell-d[open] .chev{transform:rotate(90deg)}
 </div>
 <div class="top-r">
 <button class="srch-v" id="srchbtn" type="button" aria-label="성경 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>검색</span></button>
-<div class="ring" aria-live="polite"><svg width="22" height="22" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="4" opacity=".32"/><circle id="pb" cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="94.2" transform="rotate(-90 18 18)"/></svg><span>진도표</span><span id="pc" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">0 / 363</span></div>
+<button class="ring" id="progbtn" type="button" aria-label="진도표 보기" aria-live="polite"><svg width="22" height="22" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="4" opacity=".32"/><circle id="pb" cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="94.2" transform="rotate(-90 18 18)"/></svg><span>진도표</span><span id="pc" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">0 / 363</span></button>
 </div>
 </div></header>
 <main id="view"></main>
@@ -1060,6 +1061,7 @@ function gcStart(){var t=ymd(today0());
 function copy(txt){try{navigator.clipboard.writeText(txt).then(function(){toast('복사했습니다')},function(){toast('복사하지 못했습니다')});}catch(x){toast('복사하지 못했습니다')}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){tab=b.dataset.tab;render();window.scrollTo(0,0);}});
 document.getElementById('srchbtn').onclick=openSearch;
+document.getElementById('progbtn').onclick=function(){tab='map';render();window.scrollTo(0,0);};
 applySet();render();try{gcStart();}catch(x){}try{pushSync();}catch(x){}if(S.lang!=='ko')loadEN(function(){render();});var GN=null;try{GN=JSON.parse(localStorage.getItem('tam.giftNew')||'null');localStorage.removeItem('tam.giftNew');}catch(e){}
 var doLetter=function(){if(GN){S.gift=GN;save();showLetter(GN);}else showLetter();};
 var XG_FORCE=/xg=1/.test(location.hash),XG_TODAY=ymd(today0());
